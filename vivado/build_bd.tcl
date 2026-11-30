@@ -30,17 +30,34 @@ proc find_component_xml {dir} {
   return ""
 }
 
+# Override: set MLP_IP to the exported IP (mlp_axi_ip.zip, or a folder
+# containing component.xml / the HLS component folder) if HLS ran elsewhere.
+set search_dir $repo_dir/mlp_axi_component
+set zips {}
+if {[info exists env(MLP_IP)]} {
+  set mlp_ip [file normalize $env(MLP_IP)]
+  if {[file isfile $mlp_ip]} {
+    set zips [list $mlp_ip]
+  } elseif {[file isdirectory $mlp_ip]} {
+    set search_dir $mlp_ip
+  } else {
+    error "MLP_IP=$mlp_ip does not exist"
+  }
+}
+
 set ip_repo ""
-if {[file isdirectory $repo_dir/mlp_axi_component]} {
-  set ip_repo [find_component_xml $repo_dir/mlp_axi_component]
+if {[llength $zips] == 0 && [file isdirectory $search_dir]} {
+  set ip_repo [find_component_xml $search_dir]
 }
 if {$ip_repo eq ""} {
   # Fall back to extracting the exported archive (unzip on Linux, tar on Windows 10+)
-  set zips [concat [glob -nocomplain $repo_dir/mlp_axi_ip.zip] \
-                   [glob -nocomplain -directory $repo_dir/mlp_axi_component -type f *.zip] \
-                   [glob -nocomplain -directory $repo_dir/mlp_axi_component/hls -type f *.zip]]
   if {[llength $zips] == 0} {
-    error "HLS IP not found. Run: vitis-run --mode hls --tcl mlp_axi_run_hls.tcl"
+    set zips [concat [glob -nocomplain $repo_dir/mlp_axi_ip.zip] \
+                     [glob -nocomplain -directory $search_dir -type f *.zip] \
+                     [glob -nocomplain -directory $search_dir/hls -type f *.zip]]
+  }
+  if {[llength $zips] == 0} {
+    error "HLS IP not found under $search_dir. Either run 'vitis-run --mode hls --tcl mlp_axi_run_hls.tcl' from $repo_dir, or set MLP_IP to your exported mlp_axi_ip.zip (or the folder with component.xml)."
   }
   set ip_repo $script_dir/ip_repo
   file delete -force $ip_repo
