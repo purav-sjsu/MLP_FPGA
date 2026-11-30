@@ -17,34 +17,57 @@ set bd_name    design_1
 set part       xc7z010clg400-1
 
 # ---------------------------------------------------------------- IP repo ---
-# Locate the HLS-exported IP (directory containing component.xml)
+# Locate the HLS-exported IP: any directory under mlp_axi_component/ holding
+# a component.xml for mlp_axi (layout differs between Vitis versions).
+proc find_component_xml {dir} {
+  foreach f [glob -nocomplain -directory $dir -type f component.xml] {
+    if {[string match "*mlp_axi*" [read [set fh [open $f]]][close $fh]]} { return [file dirname $f] }
+  }
+  foreach d [glob -nocomplain -directory $dir -type d *] {
+    set r [find_component_xml $d]
+    if {$r ne ""} { return $r }
+  }
+  return ""
+}
+
 set ip_repo ""
-foreach cand [list \
-    $repo_dir/mlp_axi_component/hls/impl/ip \
-    $repo_dir/mlp_axi_component/impl/ip] {
-  if {[file exists $cand/component.xml]} { set ip_repo $cand; break }
+if {[file isdirectory $repo_dir/mlp_axi_component]} {
+  set ip_repo [find_component_xml $repo_dir/mlp_axi_component]
 }
 if {$ip_repo eq ""} {
-  # Fall back to unzipping the exported archive
-  set zips [glob -nocomplain $repo_dir/mlp_axi_ip.zip $repo_dir/mlp_axi_component/mlp_axi_ip.zip \
-                              $repo_dir/mlp_axi_component/hls/mlp_axi_ip.zip]
+  # Fall back to extracting the exported archive (unzip on Linux, tar on Windows 10+)
+  set zips [concat [glob -nocomplain $repo_dir/mlp_axi_ip.zip] \
+                   [glob -nocomplain -directory $repo_dir/mlp_axi_component -type f *.zip] \
+                   [glob -nocomplain -directory $repo_dir/mlp_axi_component/hls -type f *.zip]]
   if {[llength $zips] == 0} {
     error "HLS IP not found. Run: vitis-run --mode hls --tcl mlp_axi_run_hls.tcl"
   }
   set ip_repo $script_dir/ip_repo
   file delete -force $ip_repo
   file mkdir $ip_repo
-  exec unzip -o [lindex $zips 0] -d $ip_repo
+  set zip [file normalize [lindex $zips 0]]
+  if {[catch {exec unzip -o $zip -d $ip_repo}]} {
+    if {[catch {exec tar -xf $zip -C $ip_repo} err]} {
+      error "Could not extract $zip ($err). Extract it manually into $ip_repo and re-run."
+    }
+  }
 }
 puts "INFO: using HLS IP repo $ip_repo"
 
 # ---------------------------------------------------------------- project ---
+# Board files: if Digilent's vivado-boards is cloned somewhere instead of
+# installed into Vivado, point to it with:  set env(BOARD_REPO) <path>/new/board_files
+# (or export BOARD_REPO=... before launching Vivado)
+if {[info exists env(BOARD_REPO)]} {
+  set_param board.repoPaths [list $env(BOARD_REPO)]
+}
+
 file delete -force $proj_dir
 create_project $proj_name $proj_dir -part $part
 
 set board [lindex [lsort -decreasing [get_board_parts -quiet digilentinc.com:zybo-z7-10:part0:*]] 0]
 if {$board eq ""} {
-  error "Zybo Z7-10 board files not installed (digilentinc.com:zybo-z7-10). See README."
+  error "Zybo Z7-10 board files not found (digilentinc.com:zybo-z7-10). Install them or set BOARD_REPO. See README."
 }
 set_property board_part $board [current_project]
 puts "INFO: board part $board"
