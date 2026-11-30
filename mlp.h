@@ -20,4 +20,10 @@ void MLP(
 	int *y
 );
 
+// AXI-Lite top-level wrapper (mlp_axi.cpp) used for the Zynq deployment
+void mlp_axi(
+	const inp_arg X[IN_DIM],
+	int *y
+);
+
 #endif // MLP_Hw

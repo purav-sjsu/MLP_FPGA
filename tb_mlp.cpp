@@ -64,7 +64,11 @@ int main(int argc, char **argv){
 
 	for (size_t i = 0; i < n; i++){
 		int y;
+#ifdef USE_AXI_TOP
+		mlp_axi(X[i], &y);
+#else
 		MLP(X[i], &y);
+#endif
 		
 		if (y == Y[i]){
 			correct += 1;
