@@ -75,7 +75,7 @@ static int classify(const uint8_t *pix)
 	uint32_t words[IMG_WORDS];
 
 	pack_image(pix, words);
-	XMlp_axi_Write_Img_Words(&mlp, 0, (word_type *)words, IMG_WORDS);
+	XMlp_axi_Write_img_Words(&mlp, 0, (word_type *)words, IMG_WORDS);
 
 	XMlp_axi_Start(&mlp);
 	while (!XMlp_axi_IsDone(&mlp))
