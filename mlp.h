@@ -1,0 +1,23 @@
+#ifndef MLP_H
+#define MLP_H
+
+#include "ap_fixed.h"
+
+#define IN_DIM 784
+#define H_DIM 25
+#define OUT_DIM 10
+
+// typedef float inp_arg;
+// typedef float acc_arg;
+// typedef float w_arg;
+
+typedef ap_fixed<16,2> inp_arg;
+typedef ap_fixed<16,5> acc_arg;
+typedef ap_fixed<16,4> w_arg;
+
+void MLP(
+	const inp_arg X[IN_DIM],
+	int *y
+);
+
+#endif // MLP_Hw
