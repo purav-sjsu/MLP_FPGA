@@ -7,7 +7,7 @@ and scripts/gen_test_data.py has written sw/test_data.h:
 
 Creates vitis/workspace with:
     mlp_platform  - standalone platform for ps7_cortexa9_0 from the XSA
-    mlp_app       - application (sw/main.c + sw/test_data.h)
+    mlp_app       - application (sw/main.c, sw/test_data.h, mlp_bin.h)
 The ELF ends up in vitis/workspace/mlp_app/build/mlp_app.elf.
 """
 import os
@@ -54,6 +54,7 @@ app = client.create_app_component(
     template="empty_application",
 )
 app.import_files(from_loc=sw, files=["main.c", "test_data.h"], dest_dir_in_cmp="src")
+app.import_files(from_loc=repo, files=["mlp_bin.h"], dest_dir_in_cmp="src")
 app.build()
 
 print("ELF:", os.path.join(ws, APP, "build", APP + ".elf"))

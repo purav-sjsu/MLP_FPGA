@@ -2,6 +2,8 @@
 #include <cstdlib>
 #include <iostream>
 #include <fstream>
+#include <cmath>
+#include <cstdint>
 
 #define TEST_INP_FILENAME "input.csv"
 #define TEST_OUT_FILENAME "truth.csv"
@@ -39,7 +41,13 @@ int main(int argc, char **argv){
 
 
 	// read test samples
+#ifdef USE_AXI_TOP
+	// One-bit interface: binarize + pack exactly like the ARM app (mlp_bin.h)
+	static uint32_t W[TEST_SAMPLES][IMG_WORDS];
+	uint8_t pix[IMG_PIXELS];
+#else
 	inp_arg X[n][IN_DIM];
+#endif
 	int Y[n];
 	float temp;
 	char comma;
@@ -47,11 +55,18 @@ int main(int argc, char **argv){
 	for (size_t i = 0; i < n; i++){
 		for (size_t j = 0; j < input_dim; j++){
 			test_inp_file >> temp;
+#ifdef USE_AXI_TOP
+			pix[j] = (uint8_t) std::lround(temp * 255.0f);
+#else
 			X[i][j] = temp;
+#endif
 			if (j < IN_DIM - 1){
 				test_inp_file >> comma;
 			}
 		}
+#ifdef USE_AXI_TOP
+		pack_image(pix, W[i]);
+#endif
 
 		test_out_file >> temp;
 		Y[i] = temp;
@@ -65,7 +80,11 @@ int main(int argc, char **argv){
 	for (size_t i = 0; i < n; i++){
 		int y;
 #ifdef USE_AXI_TOP
-		mlp_axi(X[i], &y);
+		ap_uint<32> img[IMG_WORDS];
+		for (int w = 0; w < IMG_WORDS; w++){
+			img[w] = W[i][w];
+		}
+		mlp_axi(img, &y);
 #else
 		MLP(X[i], &y);
 #endif
@@ -81,6 +100,10 @@ int main(int argc, char **argv){
 	std::cout << "Test Samples: " << n << std::endl;
 	std::cout << "Accuracy: " << accuracy * 100 << std::endl;
 	std::cout << "Accuracy Threshold: " << MIN_ACCURACY<< std::endl;
+#ifdef USE_AXI_TOP
+	std::cout << "Input: 1-bit pixels (pixel >= " << PIXEL_THRESHOLD << "/255), "
+	          << IMG_WORDS << " x 32-bit words" << std::endl;
+#endif
 	
 	// cleaning up
 

@@ -1,10 +1,11 @@
-# Baseline MLP with AXI-Lite wrapper, targeting the Zybo Z7-10 (Zynq-7010)
+# Baseline MLP with the 1-bit (25 x 32-bit AXI-Lite) wrapper, targeting the Zybo Z7-10 (Zynq-7010)
 # Run: vitis-run --mode hls --tcl mlp_axi_run_hls.tcl
 open_component -reset mlp_axi_component -flow_target vivado
 
 add_files mlp_axi.cpp
 add_files mlp.cpp
 add_files mlp.h
+add_files mlp_bin.h
 add_files activation.cpp
 add_files activation.h
 add_files weights.h
@@ -24,7 +25,7 @@ create_clock -period 10
 # 1 = csim+csynth, 2 = +cosim, 3 = +cosim+IP export (default)
 set hls_exec 3
 
-# C simulation over all 5000 test images
+# C simulation over all 5000 test images (binarized, same packing as the ARM app)
 csim_design
 
 csynth_design

@@ -20,9 +20,13 @@ void MLP(
 	int *y
 );
 
-// AXI-Lite top-level wrapper (mlp_axi.cpp) used for the Zynq deployment
+// AXI-Lite top-level wrapper (mlp_axi.cpp) used for the Zynq deployment:
+// one bit per pixel, 784 bits packed into IMG_WORDS (25) 32-bit registers
+#include "ap_int.h"
+#include "mlp_bin.h"
+
 void mlp_axi(
-	const inp_arg X[IN_DIM],
+	const ap_uint<32> img[IMG_WORDS],
 	int *y
 );
 
