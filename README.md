@@ -1,8 +1,7 @@
-# CMPE 214 - Lab 4: Training and Implementing a MLP in FPGA Hardware
+# CMPE 240 - Lab 6: 
 
-Name: Purav Parab
-
-ID: 011166389
+Accelerating an MNIST MLP
+on the Zynq PL
 
 ## Setup
 
