@@ -13,9 +13,9 @@ add_files -tb truth.csv
 
 set_top MLP
 
-set_part {xc7k160tfbg676-2}
+set_part {xc7z010clg400-1}
 
-create_clock -period 6.67
+create_clock -period 10
 
 # Set variable to select which steps to execute
 set hls_exec 3
