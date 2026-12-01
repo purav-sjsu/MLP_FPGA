@@ -1,7 +1,7 @@
 #Create a component
-open_component -reset mlp1_component -flow_target vivado
+open_component -reset mlp4_component -flow_target vivado
 
-add_files mlp.cpp
+add_files mlp4.cpp
 add_files mlp.h
 add_files activation.cpp
 add_files activation.h
@@ -13,9 +13,9 @@ add_files -tb truth.csv
 
 set_top MLP
 
-set_part {xc7k160tfbg676-2}
+set_part {xc7z010clg400-1}
 
-create_clock -period 6.67
+create_clock -period 10
 
 # Set variable to select which steps to execute
 set hls_exec 3
