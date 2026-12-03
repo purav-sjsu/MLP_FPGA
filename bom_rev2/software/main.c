@@ -1,82 +1,113 @@
 #include <stdint.h>
 #include <stdio.h>
-
 #include "xil_io.h"
 #include "xparameters.h"
+#include "xiltimer.h"
+#include "dataset_bom_rev2.h"
 
-#define MLP_BASE        XPAR_MLP_WRAPPER_0_BASEADDR
-#define IMAGE_WORDS     25U
+#define MLP_BASE XPAR_MLP_WRAPPER_0_BASEADDR
+#define REG_START 0x64U
+#define REG_STATUS 0x68U
+#define REG_RESULT 0x6CU
+#define BUSY 1U
+#define VALID 2U
+#define IDLE 4U
+#define POLL_LIMIT 10000000U
 
-#define REG_IMAGE(n)    (4U * (n))
-#define REG_CONTROL     0x64U
-#define REG_STATUS      0x68U
-#define REG_RESULT      0x6CU
+#if DATASET_BOM_MSB_FIRST != 1
+#error Expected Bom Rev.2 MSB-first images
+#endif
 
-#define CONTROL_START   0x00000001U
-#define STATUS_BUSY     0x00000001U
-#define STATUS_VALID    0x00000002U
-
-/*
- * Rev.2 wrapper format: pixel 0 is bit 31 of word 0 and pixel 783 is
- * bit 16 of word 24.  Replace this table with packed binary image data
- * when the supplied image/controller file is available.
- */
-static const uint32_t test_image[IMAGE_WORDS] = {
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
-    0x00000000U
-};
-
-static void write_image(const uint32_t *image)
+/* Deadline plus poll bound also handles a stopped timer. */
+static int wait_status(uint32_t mask, uint32_t expected)
 {
+    XTime begin, now;
     uint32_t i;
-
-    for (i = 0U; i < IMAGE_WORDS; ++i) {
-        Xil_Out32(MLP_BASE + REG_IMAGE(i), image[i]);
+    XTime_GetTime(&begin);
+    for (i = 0; i < POLL_LIMIT; ++i) {
+        if ((Xil_In32(MLP_BASE + REG_STATUS) & mask) == expected)
+            return 0;
+        XTime_GetTime(&now);
+        if (now - begin > (XTime)COUNTS_PER_SECOND * 2U)
+            break;
     }
+    return -1;
 }
 
-static int run_image(const uint32_t *image, uint32_t *prediction)
+static void print_time(const char *name, uint64_t ticks, uint32_t count)
 {
-    uint32_t status;
-    uint32_t timeout = 10000000U;
-
-    write_image(image);
-    Xil_Out32(MLP_BASE + REG_CONTROL, CONTROL_START);
-
-    do {
-        status = Xil_In32(MLP_BASE + REG_STATUS);
-        if (--timeout == 0U) {
-            return -1;
-        }
-    } while ((status & STATUS_VALID) == 0U);
-
-    /* The result register is latched until the next accepted start. */
-    *prediction = Xil_In32(MLP_BASE + REG_RESULT);
-    return 0;
+    uint64_t ns = ((ticks / COUNTS_PER_SECOND) * 1000000000ULL +
+                   (ticks % COUNTS_PER_SECOND) * 1000000000ULL /
+                   COUNTS_PER_SECOND) / count;
+    printf("%s: %llu ticks total; mean %llu.%03llu us\r\n",
+           name, (unsigned long long)ticks,
+           (unsigned long long)(ns / 1000U),
+           (unsigned long long)(ns % 1000U));
 }
 
 int main(void)
 {
-    uint32_t prediction = 0U;
-    int rc;
+    uint32_t i, w, correct = 0U;
+    uint64_t load_sum = 0, infer_sum = 0, total_sum = 0;
+    uint64_t minimum = UINT64_MAX, maximum = 0;
+    XTime previous, now;
 
-    printf("CMPE240 Lab 6 MLP controller\r\n");
-    printf("AXI base: 0x%08lX\r\n", (unsigned long)MLP_BASE);
-    printf("Testing one packed 784-pixel binary image...\r\n");
-
-    rc = run_image(test_image, &prediction);
-    if (rc != 0) {
-        printf("MLP timeout; status=0x%08lX\r\n",
-               (unsigned long)Xil_In32(MLP_BASE + REG_STATUS));
+    printf("Bom Rev.2: 5000 labeled binary images, threshold >= 0.5\r\n");
+    printf("Pixel 0=word 0 bit 31; base=0x%08lX; timer=%llu Hz\r\n",
+           (unsigned long)MLP_BASE, (unsigned long long)COUNTS_PER_SECOND);
+    XTime_GetTime(&previous);
+    for (w = 0; w < 1000U; ++w)
+        XTime_GetTime(&now);
+    if (now <= previous) {
+        printf("FAIL: timer is not advancing\r\n");
         return 1;
     }
 
-    printf("Prediction: %lu\r\n", (unsigned long)prediction);
-    printf("Single-image controller test complete.\r\n");
+    for (i = 0; i < DATASET_COUNT; ++i) {
+        uint32_t digit;
+        XTime t0, t1, t2, t3;
+        if (wait_status(BUSY | IDLE, IDLE) != 0)
+            goto fail;
+        XTime_GetTime(&t0);
+        for (w = 0; w < IMAGE_WORDS; ++w)
+            Xil_Out32(MLP_BASE + 4U * w, dataset_images[i][w]);
+        XTime_GetTime(&t1);
+        Xil_Out32(MLP_BASE + REG_START, 1U);
+        /* Accepted start clears previous valid. Do not require observing
+         * busy: a fast completion can precede the first status read. */
+        if (wait_status(VALID, VALID) != 0)
+            goto fail;
+        XTime_GetTime(&t2);
+        digit = Xil_In32(MLP_BASE + REG_RESULT);
+        XTime_GetTime(&t3);
+        if (digit > 9U) {
+            printf("FAIL: invalid prediction %lu\r\n", (unsigned long)digit);
+            goto fail;
+        }
+        correct += digit == dataset_truth[i];
+        load_sum += t1 - t0;
+        infer_sum += t2 - t1;
+        total_sum += t3 - t0;
+        if (t2 - t1 < minimum) minimum = t2 - t1;
+        if (t2 - t1 > maximum) maximum = t2 - t1;
+        if ((i + 1U) % 500U == 0U)
+            printf("%lu/5000 complete; %lu correct\r\n",
+                   (unsigned long)(i + 1U), (unsigned long)correct);
+    }
+    printf("COMPLETE accuracy: %lu/5000 = %lu.%02lu%%\r\n",
+           (unsigned long)correct, (unsigned long)(correct * 2U / 100U),
+           (unsigned long)(correct * 2U % 100U));
+    print_time("25 AXI writes", load_sum, DATASET_COUNT);
+    print_time("Start to observed valid (includes polling)", infer_sum, DATASET_COUNT);
+    print_time("Load through result read (excludes UART)", total_sum, DATASET_COUNT);
+    printf("Start-to-valid min/max ticks: %llu/%llu\r\n",
+           (unsigned long long)minimum, (unsigned long long)maximum);
     return 0;
+
+fail:
+    printf("ABORT image index=%lu (zero based), completed=%lu, status=0x%08lX\r\n",
+           (unsigned long)i, (unsigned long)i,
+           (unsigned long)Xil_In32(MLP_BASE + REG_STATUS));
+    printf("Partial run; no full-dataset accuracy reported. Reset before retry.\r\n");
+    return 1;
 }

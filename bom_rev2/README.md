@@ -10,7 +10,8 @@ left as they were on upstream main (5e64d33). No merge or team adoption is impli
 - Packaged IP: `ip_repo/mlp_wrapper_1_0/component.xml` (1.0, core revision 2).
 - Actual core and dependencies: `ip_repo/mlp_wrapper_1_0/bom_core/`.
 - Saved complete PS7 system: `hardware/design_1.bd`.
-- Standalone ARM smoke application: `software/main.c`.
+- Standalone ARM 5000-image application: `software/main.c`.
+- Dataset, software verification status and board handoff: `software/README.md`.
 - Register details/test scope: `verification/README.md`.
 
 The core RTL/ROM/XCI files were obtained from Bom's supplied MLP_FPGA archive,
@@ -47,10 +48,11 @@ ap_memory wrapper unchanged with this hardware. Pixel bits become fixed-point
   The original timing report is retained under `evidence/`.
 - Isolated AXI/control simulation passed at 1990 ns. The test uses an MLP
   control stub, so it does not verify real neural inference or accuracy.
-- Vitis platform and single-image application compiled locally in 2025.1.
-  `software/main.c` uses one all-zero image, with no expected digit. It is a
-  smoke-test scaffold, not a labeled MNIST accuracy test. Run only after reset,
-  when the accelerator is idle. No board execution has been performed here.
+- Vitis platform and original single-image application compiled in 2025.1.
+  The current `software/main.c` embeds 5000 labeled binary images, uses Bom
+  MSB-first packing and Rev.2 status, and reports accuracy and timing. This
+  extended application compiled/linked locally; see `software/README.md`.
+  No board execution has been performed here.
 - Full 5000-image binary accuracy, real-core numerical validation and on-board
   timing/accuracy remain unverified. This snapshot is not a completed Lab6
   baseline. The assignment specifies 2025.2; this work used 2025.1.
@@ -82,7 +84,8 @@ The script intentionally stops if its output XPR already exists.
 
 For Vitis Unified IDE, create a new platform from the exported XSA, select
 `standalone`, `ps7_cortexa9_0`, and create an empty C application using
-`software/main.c`. Confirm the BSP defines `XPAR_MLP_WRAPPER_0_BASEADDR` as
+`software/main.c` and place `software/dataset_bom_rev2.h` beside it. Confirm
+the BSP defines `XPAR_MLP_WRAPPER_0_BASEADDR` as
 0x43C00000 and UART stdout is configured for the board. Add main.c to the
 application source list, build, then program/debug on the board.
 
