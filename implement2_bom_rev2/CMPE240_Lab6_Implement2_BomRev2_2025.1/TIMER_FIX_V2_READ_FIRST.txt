@@ -1,0 +1,21 @@
+Implement 2 timer fix v2 - use this new ELF
+
+This release supersedes the original Implement 2 ZIP/ELF.
+Stop the old debug session and extract the NEW timer_fix_v2 ZIP into a
+separate directory. Select mlp2_app.elf from the newly extracted package.
+Reset/reinitialize the system, download the new ELF, and run/resume.
+BIT and XSA are unchanged; no hardware rebuild is needed.
+
+Fixes synchronized with the latest Implement 1 timer fix:
+1. Explicitly enable the Cortex-A9 global timer with prescaler zero.
+2. Evaluate COUNTS_PER_SECOND into a uint64_t variable before division
+   and remainder to avoid macro-expansion precedence errors.
+
+Confirm these lines appear before dataset progress:
+  Implement 2 timer fix v2: startup + corrected time conversion
+  Timer check PASS: <ticks> ticks advanced
+
+Retain full UART output, including raw tick sums, printed timer frequency,
+progress, accuracy, mean times, and min/max ticks. Keep failed-run logs.
+The new ELF compiled and linked at -O0; board retest remains pending.
+All 5000 images/labels remain embedded. No UART image upload is required.

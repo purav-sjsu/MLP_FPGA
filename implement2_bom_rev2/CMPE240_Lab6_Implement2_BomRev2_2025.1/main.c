@@ -36,9 +36,11 @@ static int wait_status(uint32_t mask, uint32_t expected)
 
 static void print_time(const char *name, uint64_t ticks, uint32_t count)
 {
-    uint64_t ns = ((ticks / COUNTS_PER_SECOND) * 1000000000ULL +
-                   (ticks % COUNTS_PER_SECOND) * 1000000000ULL /
-                   COUNTS_PER_SECOND) / count;
+    /* Evaluate the BSP macro before division/remainder: it may expand
+     * to CPU_FREQ/2 without outer parentheses. */
+    const uint64_t frequency = (uint64_t)(COUNTS_PER_SECOND);
+    uint64_t ns = ((ticks / frequency) * 1000000000ULL +
+                   (ticks % frequency) * 1000000000ULL / frequency) / count;
     printf("%s: %llu ticks total; mean %llu.%03llu us\r\n",
            name, (unsigned long long)ticks,
            (unsigned long long)(ns / 1000U),
@@ -55,6 +57,9 @@ int main(void)
     printf("Bom Rev.2: 5000 labeled binary images, threshold >= 0.5\r\n");
     printf("Pixel 0=word 0 bit 31; base=0x%08lX; timer=%llu Hz\r\n",
            (unsigned long)MLP_BASE, (unsigned long long)COUNTS_PER_SECOND);
+    /* Enable the Zynq-7000 Cortex-A9 global timer, prescaler zero. */
+    printf("Implement 2 timer fix v2: startup + corrected time conversion\r\n");
+    Xil_Out32(0xF8F00208U, 1U);
     XTime_GetTime(&previous);
     for (w = 0; w < 1000U; ++w)
         XTime_GetTime(&now);
@@ -62,6 +67,9 @@ int main(void)
         printf("FAIL: timer is not advancing\r\n");
         return 1;
     }
+
+    printf("Timer check PASS: %llu ticks advanced\r\n",
+           (unsigned long long)(now - previous));
 
     for (i = 0; i < DATASET_COUNT; ++i) {
         uint32_t digit;

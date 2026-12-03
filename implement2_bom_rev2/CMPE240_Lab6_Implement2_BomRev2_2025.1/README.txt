@@ -38,10 +38,10 @@ Status: busy bit0, latched valid bit1, idle bit2, ready bit3.
 ELF verification (new Implement 2 build):
   ARM ELF32 little-endian executable, hard-float ABI, entry 0x00100000.
   LOAD memory ranges lie in DDR; main compiled with cortex-a9 and -O0.
-  dataset_images: 0x001083FC, 500000 bytes.
-  dataset_truth:  0x0018251C, 5000 bytes.
+  dataset_images: 0x0010843C, 500000 bytes.
+  dataset_truth:  0x0018255C, 5000 bytes.
   XTime_GetTime linked; main uses xiltimer.h.
-  size: text 556875, data 1784, bss 22956 bytes.
+  size (timer fix v2): text 557043, data 1784, bss 22956 bytes.
   New BSP macro XPAR_MLP2_BOM_REV2_0_BASEADDR = 0x43C00000.
   UART stdin/stdout = ps7_uart_1 / 0xE0001000.
   BIT SHA256 equals the successful Implement 2 Vivado output.

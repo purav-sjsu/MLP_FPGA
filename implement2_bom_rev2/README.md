@@ -16,10 +16,16 @@ linking uses DDR, stdout is UART1, and timing uses xiltimer/XTime_GetTime.
 The new BSP defines `XPAR_MLP2_BOM_REV2_0_BASEADDR` as `0x43C00000`.
 The new ARM ELF32 has entry 0x00100000 and embeds 505000 dataset bytes.
 
-Download `CMPE240_Lab6_Implement2_BomRev2_2025.1.zip` or use the identically
-named directory. Read its `HANDOFF.txt` for local/teammate run instructions,
+Download `CMPE240_Lab6_Implement2_BomRev2_2025.1_timer_fix_v2.zip` or use the
+`CMPE240_Lab6_Implement2_BomRev2_2025.1` directory. Read its `HANDOFF.txt` for run instructions,
 PS initialization selection, UART capture, and result return requirements.
 The package contains matching BIT, XSA, ELF, PS init script, sources and hashes.
+
+The current ELF includes timer fix v2: explicit A9 global timer enable and
+corrected frequency-macro evaluation for mean-time conversion. It prints
+`Implement 2 timer fix v2` and `Timer check PASS` before processing images.
+The new ELF was rebuilt at -O0; board retest remains pending. Replace the
+original ELF/ZIP before testing. BIT and XSA are unchanged.
 
 Board execution, real-core binary accuracy, and board timing remain PENDING.
 Preserve raw UART logs under `results/implement2/` when they become available.

@@ -2,6 +2,8 @@ CMPE240 Lab6 - Implement 2 - Bom Rev.2
 ====================================
 
 PURPOSE AND STATUS
+Release: timer fix v2. Read TIMER_FIX_V2_READ_FIRST.txt before testing.
+This release supersedes the original Implement 2 ZIP and ELF.
 This package contains Implement 2 hardware and its newly built application.
 It is separate from Implement 1 / baseline. Use the BIT and ELF in this
 package together. The application contains all 5000 binary images and labels.
@@ -64,6 +66,10 @@ HARDWARE LAUNCH
 EXPECTED OUTPUT AND LOG RETURN
 The banner should report Bom Rev.2, 5000 labeled binary images,
 base=0x43C00000, and the timer frequency. A complete run prints progress
+after the following release and startup checks:
+  Implement 2 timer fix v2: startup + corrected time conversion
+  Timer check PASS: <ticks> ticks advanced
+A complete run then prints progress
 at 500, 1000, ..., 5000 images, followed by:
   COMPLETE accuracy: <correct>/5000 = <percentage>%
   25 AXI writes: ...
