@@ -1,0 +1,104 @@
+
+*** Running vivado
+    with args -log mlp2_bd_mlp2_axi_lite_0_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source mlp2_bd_mlp2_axi_lite_0_0.tcl
+
+
+
+****** Vivado v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Wed Dec  2 21:06:25 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source mlp2_bd_mlp2_axi_lite_0_0.tcl -notrace
+create_project: Time (s): cpu = 00:00:28 ; elapsed = 00:00:19 . Memory (MB): peak = 496.871 ; gain = 210.363
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/User/Desktop/lab6/part2_build/solution2/ip_repo/mlp2_axi_lite_1_0'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/2025.1/Vivado/data/ip'.
+WARNING: [IP_Flow 19-4995] The host OS only allows 260 characters in a normal path. The IP cache path is more than 80 characters. If you experience issues with IP caching, please consider changing the IP cache to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter. 
+Current IP cache path is c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.cache/ip 
+Command: synth_design -top mlp2_bd_mlp2_axi_lite_0_0 -part xc7z010clg400-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010'
+INFO: [Device 21-403] Loading part xc7z010clg400-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 20136
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1213.605 ; gain = 492.891
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'mlp2_bd_mlp2_axi_lite_0_0' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ip/mlp2_bd_mlp2_axi_lite_0_0/synth/mlp2_bd_mlp2_axi_lite_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'mlp2_axi_lite' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/hdl/mlp2_axi_lite.v:4]
+INFO: [Synth 8-6157] synthesizing module 'mlp2_axi_lite_slave_lite_v1_0_S00_AXI' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/8db8/axi_lite_solution2.v:3]
+INFO: [Synth 8-226] default block is never used [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/8db8/axi_lite_solution2.v:174]
+INFO: [Synth 8-155] case statement is not full and has no default [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/8db8/axi_lite_solution2.v:455]
+INFO: [Synth 8-6157] synthesizing module 'MLP' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP.v:9]
+INFO: [Synth 8-6157] synthesizing module 'MLP_L1_out_RAM_AUTO_1R1W' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_L1_out_RAM_AUTO_1R1W.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_L1_out_RAM_AUTO_1R1W' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_L1_out_RAM_AUTO_1R1W.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_L2_out_RAM_AUTO_1R1W' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_L2_out_RAM_AUTO_1R1W.v:7]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_L2_out_RAM_AUTO_1R1W' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_L2_out_RAM_AUTO_1R1W.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2.v:9]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_0_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_0_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_0_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_0_ROM_AUTO_1R.v:33]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_0_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_0_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_1_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_1_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_1_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_1_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_1_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_1_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_2_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_2_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_2_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_2_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_2_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_2_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_3_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_3_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_3_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_3_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_3_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_3_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_4_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_4_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_4_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_4_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_4_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_4_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_5_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_5_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_5_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_5_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_5_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_5_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_6_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_6_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_6_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_6_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_6_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_6_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_7_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_7_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_7_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_7_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_7_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_7_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_8_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_8_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_8_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_8_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_8_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_8_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_9_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_9_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_9_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_9_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_9_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_9_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_10_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_10_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_10_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_10_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_10_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_10_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_11_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_11_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_11_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_11_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_11_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_11_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_12_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_12_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_12_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_12_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_12_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_12_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_13_ROM_AUTO_1R' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_13_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-3876] $readmem data file './MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_13_ROM_AUTO_1R.dat' is read successfully [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_13_ROM_AUTO_1R.v:28]
+INFO: [Synth 8-6155] done synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_13_ROM_AUTO_1R' (0#1) [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_p_ZL2L1_13_ROM_AUTO_1R.v:7]
+INFO: [Synth 8-6157] synthesizing module 'MLP_Activation' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_Activation.v:9]
+INFO: [Synth 8-6157] synthesizing module 'MLP_fpext_32ns_64_2_no_dsp_1' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_fpext_32ns_64_2_no_dsp_1.v:9]
+ERROR: [Synth 8-439] module 'MLP_fpext_32ns_64_2_no_dsp_1_ip' not found [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_fpext_32ns_64_2_no_dsp_1.v:32]
+ERROR: [Synth 8-6156] failed synthesizing module 'MLP_fpext_32ns_64_2_no_dsp_1' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_fpext_32ns_64_2_no_dsp_1.v:9]
+ERROR: [Synth 8-6156] failed synthesizing module 'MLP_Activation' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_Activation.v:9]
+ERROR: [Synth 8-6156] failed synthesizing module 'MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2.v:9]
+ERROR: [Synth 8-6156] failed synthesizing module 'MLP' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/36d7/MLP.v:9]
+ERROR: [Synth 8-6156] failed synthesizing module 'mlp2_axi_lite_slave_lite_v1_0_S00_AXI' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/8db8/axi_lite_solution2.v:3]
+ERROR: [Synth 8-6156] failed synthesizing module 'mlp2_axi_lite' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ipshared/2c36/hdl/mlp2_axi_lite.v:4]
+ERROR: [Synth 8-6156] failed synthesizing module 'mlp2_bd_mlp2_axi_lite_0_0' [c:/Users/User/Desktop/lab6/part2_build/solution2/mlp2_system/mlp2_system.gen/sources_1/bd/mlp2_bd/ip/mlp2_bd_mlp2_axi_lite_0_0/synth/mlp2_bd_mlp2_axi_lite_0_0.v:53]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:18 ; elapsed = 00:00:20 . Memory (MB): peak = 1333.645 ; gain = 612.930
+---------------------------------------------------------------------------------
+RTL Elaboration failed
+INFO: [Common 17-83] Releasing license: Synthesis
+64 Infos, 1 Warnings, 0 Critical Warnings and 9 Errors encountered.
+synth_design failed
+ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 21:07:26 2026...

@@ -1,0 +1,492 @@
+================================================================
+== Vivado Place & Route Results
+================================================================
++ General Information:
+    * Date:            Wed Dec 02 20:25:19 -0800 2026
+    * Version:         2025.1 (Build 6135595 on May 21 2025)
+    * Project:         mlp2_component
+    * Solution:        hls (Vivado IP Flow Target)
+    * Product family:  zynq
+    * Target device:   xc7z010-clg400-1
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * Place & Route target clock:  10 ns
+    * C-Synthesis target clock:    10 ns
+    * C-Synthesis uncertainty:     27%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     default
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Place & Route Options:
+    * config_export -vivado_impl_strategy:  default
+    * config_export -vivado_phys_opt:       auto
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== Place & Route Resource Summary
+================================================================
+LUT:              1292
+FF:               1949
+DSP:              46
+BRAM:             28
+URAM:             0
+SRL:              41
+
+
+================================================================
+== Place & Route Timing Summary
+================================================================
+* Timing was met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 10.000      |
+| Post-Synthesis | 5.989       |
+| Post-Route     | 7.330       |
++----------------+-------------+
+
+
+================================================================
+== Place & Route Resources
+================================================================
++---------------------------------------------------------+------+------+-----+------+------+-----+--------+------+---------+----------+--------+
+| Name                                                    | LUT  | FF   | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source |
++---------------------------------------------------------+------+------+-----+------+------+-----+--------+------+---------+----------+--------+
+| inst                                                    | 1292 | 1949 | 46  | 28   |      |     |        |      |         |          |        |
+|   (inst)                                                | 1    | 423  |     |      |      |     |        |      |         |          |        |
+|   L1_out_U                                              | 61   | 32   |     |      |      |     |        |      |         |          |        |
+|   L2_out_U                                              |      |      |     |      |      |     |        |      |         |          |        |
+|   grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414     | 499  | 601  | 18  | 28   |      |     |        |      |         |          |        |
+|     (grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414) | 63   | 339  | 1   | 24   |      |     |        |      |         |          |        |
+|       dcmp_64ns_64ns_1_2_no_dsp_1_U2                    |      |      |     |      |      |     |        |      |         |          |        |
+|       fpext_32ns_64_2_no_dsp_1_U1                       |      |      |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_16s_11ns_24ns_27_4_1_U6                |      |      |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_16s_39s_40_4_1_U7                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_13s_30s_31_4_1_U19                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_13s_31s_31_4_1_U21                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_13s_31s_31_4_1_U22                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U20                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U23                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U24                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U25                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U26                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U27                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U28                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U29                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U30                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_31s_31_4_1_U31                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mul_10ns_12ns_21_1_1_U17                            |      |      |     |      |      |     |        |      |         |          |        |
+|     mul_5ns_7ns_11_1_1_U16                              |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L1_0_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L1_1_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|   grp_MLP_Pipeline_mlp_l2_loop1_fu_476                  | 691  | 845  | 28  |      |      |     |        |      |         |          |        |
+|     (grp_MLP_Pipeline_mlp_l2_loop1_fu_476)              | 262  | 389  |     |      |      |     |        |      |         |          |        |
+|     dcmp_64ns_64ns_1_2_no_dsp_1_x_U68                   | 69   | 60   |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U            |      |      |     |      |      |     |        |      |         |          |        |
+|     fpext_32ns_64_2_no_dsp_1_x_U67                      |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_11ns_24ns_27_4_1_U97                 |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_29ns_29_4_1_U73                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_29ns_29_4_1_U74                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_29ns_29_4_1_U83                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_29ns_29_4_1_U87                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_29ns_29_4_1_U88                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_29ns_29_4_1_U89                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_29ns_29_4_1_U95                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_14s_29ns_29_4_1_U96                  | 55   |      | 1   |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_24s_29_4_1_U72                   |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U75                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U76                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U77                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U78                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U79                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U80                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U81                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U82                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U84                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U85                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U86                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U90                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U91                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U92                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U93                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_15s_29ns_29_4_1_U94                  |      |      |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_25s_16s_39s_40_4_1_U98                   |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_0_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_10_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_11_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_12_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_13_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_14_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_15_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_16_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_17_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_18_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_19_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_1_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_20_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_21_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_22_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_23_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_24_U                                        |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_2_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_3_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_4_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_5_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_6_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_7_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_8_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|     p_ZL2L2_9_U                                         |      |      |     |      |      |     |        |      |         |          |        |
+|   grp_MLP_Pipeline_mlp_out_loop_fu_560                  |      |      |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U            |      |      |     |      |      |     |        |      |         |          |        |
++---------------------------------------------------------+------+------+-----+------+------+-----+--------+------+---------+----------+--------+
+
+
+================================================================
+== Place & Route Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 7.34%  | OK     |
+| FD                                                        | 50%       | 5.54%  | OK     |
+| LUTRAM+SRL                                                | 25%       | 1.48%  | OK     |
+| MUXF7                                                     | 15%       | 0.00%  | OK     |
+| DSP                                                       | 80%       | 57.50% | OK     |
+| RAMB/FIFO                                                 | 80%       | 23.33% | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 40.41% | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 0      | OK     |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 330       | 62     | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 2.72   | OK     |
+| Max Average Fanout for modules > 100k cells               | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.575ns)         | 0         | 0      | OK     |
+| Number of paths above max Net budgeting (0.403ns)         | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== Place & Route Timing Paths
+================================================================
+* Timing was met
++-------+---------------------+------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------+--------------+------------+---------------------+---------------------+---------------------+
+| Path  |               SLACK | STARTPOINT PIN                                                                                                                     | ENDPOINT PIN                                                                                      | LOGIC LEVELS | MAX FANOUT |      DATAPATH DELAY |      DATAPATH LOGIC |        DATAPATH NET |
+|       |                     |                                                                                                                                    |                                                                                                   |              |            |                     |               DELAY |               DELAY |
++-------+---------------------+------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------+--------------+------------+---------------------+---------------------+---------------------+
+| Path1 | 2.67025065422058105 | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/p_reg_reg/CLK | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/trunc_ln16_1_reg_2774_reg[0]/D                               |            7 |          9 | 7.27674388885498047 | 2.50399971008300781 | 4.77274370193481445 |
+| Path2 | 3.00419688224792480 | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]/C                                         | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735_reg[0]/D |            8 |          9 | 6.80879735946655273 | 2.52300000190734863 | 4.28579807281494141 |
+| Path3 | 3.01604175567626953 | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]/C                                         | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[2]/D |            9 |          9 | 6.93095302581787109 | 2.64699983596801758 | 4.28395318984985352 |
+| Path4 | 3.02778768539428711 | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]/C                                         | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[3]/D |            8 |          9 | 6.91920709609985352 | 2.49499964714050293 | 4.42420673370361328 |
+| Path5 | 3.04197645187377930 | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]/C                                         | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[4]/D |            8 |          9 | 6.90501832962036133 | 2.49499964714050293 | 4.41001892089843750 |
++-------+---------------------+------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------+--------------+------------+---------------------+---------------------+---------------------+
+
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path1 Cells                                                                                                                                          | Primitive Type       |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/p_reg_reg                       | MULT.dsp.DSP48E1     |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[4]_i_3     | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[4]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[8]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[7]_i_1     | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_6    | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_2    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_1    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/trunc_ln16_1_reg_2774_reg[0]                                                                                    | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735_reg[0]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[2]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[2]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[3]_i_1                                                      | LUT.others.LUT4      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[3]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[4]                                                      | FLOP_LATCH.flop.FDRE |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path2 Cells                                                                                                                                          | Primitive Type       |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/p_reg_reg                       | MULT.dsp.DSP48E1     |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[4]_i_3     | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[4]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[8]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[7]_i_1     | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_6    | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_2    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_1    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/trunc_ln16_1_reg_2774_reg[0]                                                                                    | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735_reg[0]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[2]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[2]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[3]_i_1                                                      | LUT.others.LUT4      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[3]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[4]                                                      | FLOP_LATCH.flop.FDRE |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path3 Cells                                                                                                                                          | Primitive Type       |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/p_reg_reg                       | MULT.dsp.DSP48E1     |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[4]_i_3     | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[4]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[8]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[7]_i_1     | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_6    | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_2    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_1    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/trunc_ln16_1_reg_2774_reg[0]                                                                                    | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735_reg[0]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[2]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[2]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[3]_i_1                                                      | LUT.others.LUT4      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[3]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[4]                                                      | FLOP_LATCH.flop.FDRE |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path4 Cells                                                                                                                                          | Primitive Type       |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/p_reg_reg                       | MULT.dsp.DSP48E1     |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[4]_i_3     | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[4]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[8]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[7]_i_1     | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_6    | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_2    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_1    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/trunc_ln16_1_reg_2774_reg[0]                                                                                    | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735_reg[0]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[2]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[2]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[3]_i_1                                                      | LUT.others.LUT4      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[3]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[4]                                                      | FLOP_LATCH.flop.FDRE |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path5 Cells                                                                                                                                          | Primitive Type       |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/p_reg_reg                       | MULT.dsp.DSP48E1     |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[4]_i_3     | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[4]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763_reg[8]_i_2 | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/select_ln16_reg_2763[7]_i_1     | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_6    | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_2    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/mac_muladd_16s_14s_29ns_29_4_1_U96/MLP_mac_muladd_16s_14s_29ns_29_4_1_DSP48_0_U/trunc_ln16_1_reg_2774[0]_i_1    | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l2_loop1_fu_476/trunc_ln16_1_reg_2774_reg[0]                                                                                    | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735_reg[0]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[15]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[14]_i_1                                                  | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_4                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[0]_i_1                                                      | LUT.others.LUT6      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[2]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[2]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[3]_i_1                                                      | LUT.others.LUT4      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[3]                                                      | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/z_int_reg_reg[0]                                                             | FLOP_LATCH.flop.FDRE |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718[4]_i_3                                                   | LUT.others.LUT1      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[4]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[8]_i_2                                               | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/select_ln16_reg_718_reg[12]_i_2                                              | CARRY.others.CARRY4  |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[1]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln22_reg_735[4]_i_4                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_3                                                      | LUT.others.LUT5      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724[4]_i_1                                                      | LUT.others.LUT3      |
+    | grp_MLP_Pipeline_mlp_l1_loop1_mlp_l1_loop2_fu_414/grp_Activation_fu_536/add_ln16_reg_724_reg[4]                                                      | FLOP_LATCH.flop.FDRE |
+    +------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+
+================================================================
+== Place & Route Vivado Reports
+================================================================
++--------------------------+-------------------------------------------------------------+
+| Report Type              | Report Location                                             |
++--------------------------+-------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/MLP_design_analysis_routed.rpt          |
+| failfast                 | impl/verilog/report/MLP_failfast_routed.rpt                 |
+| power                    | impl/verilog/report/MLP_power_routed.rpt                    |
+| status                   | impl/verilog/report/MLP_status_routed.rpt                   |
+| timing                   | impl/verilog/report/MLP_timing_routed.rpt                   |
+| timing_paths             | impl/verilog/report/MLP_timing_paths_routed.rpt             |
+| utilization              | impl/verilog/report/MLP_utilization_routed.rpt              |
+| utilization_hierarchical | impl/verilog/report/MLP_utilization_hierarchical_routed.rpt |
++--------------------------+-------------------------------------------------------------+
+
+

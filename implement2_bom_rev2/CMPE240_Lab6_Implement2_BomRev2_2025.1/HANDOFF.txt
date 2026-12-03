@@ -1,0 +1,97 @@
+CMPE240 Lab6 - Implement 2 - Bom Rev.2
+====================================
+
+PURPOSE AND STATUS
+This package contains Implement 2 hardware and its newly built application.
+It is separate from Implement 1 / baseline. Use the BIT and ELF in this
+package together. The application contains all 5000 binary images and labels.
+No SD card, host-side dataset tool, or UART image transfer is required.
+
+The hardware build and application build completed with tools 2025.1.
+The assignment specifies 2025.2; report the actual version difference.
+Board execution, real-core binary accuracy, and board timing remain pending.
+
+PACKAGE CONTENTS
+mlp2_app.elf                 Application to download to Cortex-A9 core 0
+implement2_bom_rev2.bit      Matching Implement 2 FPGA bitstream
+implement2_bom_rev2.xsa      Matching hardware export for platform creation
+ps7_init.tcl                Matching PS7 and DDR initialization script
+main.c                      Exact source used for the new application
+dataset_bom_rev2.h          Embedded 5000-image dataset and labels
+README.txt                  Technical checks and timing definitions
+SHA256SUMS.txt              SHA256 hashes of package files
+
+LOCAL WORKSPACE RUN
+1. Open Vitis Unified IDE 2025.1 and use this existing workspace:
+   C:\Users\User\Desktop\lab6\vitis_implement2
+2. Select mlp2_app. Its platform is mlp2_platform and its domain is
+   standalone_ps7_cortexa9_0. The application was built with -O0.
+3. Open the hardware Run/Debug launch configuration. The local launch.json
+   has been corrected to use _ide\psinit\ps7_init.tcl.
+4. Check the settings described under HARDWARE LAUNCH below before running.
+
+USING THIS PACKAGE ON ANOTHER COMPUTER
+1. Extract the ZIP to a short local path. Keep the named top-level folder.
+2. In Vitis Unified IDE, create a separate Implement 2 workspace.
+3. Create platform mlp2_platform from implement2_bom_rev2.xsa, with
+   standalone and ps7_cortexa9_0. Build the platform.
+4. To run the supplied binary, create an empty application mlp2_app using
+   this platform/domain, then configure its hardware launch to download
+   the supplied mlp2_app.elf from this extracted package.
+   If choosing to rebuild instead, import main.c and dataset_bom_rev2.h,
+   retain -O0, DDR linking, UART1 stdout, and xiltimer support. Build the
+   application and record that the resulting ELF is a new local build.
+5. If a rebuilt BSP changes the accelerator macro name, inspect its
+   xparameters.h. The accelerator base address must be 0x43C00000.
+
+HARDWARE LAUNCH
+1. Use the matching Zybo Z7-10 board. Set its boot configuration for JTAG
+   according to the board instructions. Connect power, JTAG, and USB UART.
+2. Open the board's UART COM port before starting execution. Use 115200
+   baud, 8 data bits, no parity, 1 stop bit, and no flow control. Enable
+   capture of the complete raw UART output to a text log.
+3. Select the local JTAG connection in Vitis. Enable system reset and
+   Program Device. Select implement2_bom_rev2.bit from this package.
+4. Select PS7 initialization, choose this package's ps7_init.tcl, and
+   enable both ps7_init and ps7_post_config.
+   Do not select mlp2_bom_rev2.tcl: that generated file is an IP driver
+   generator, not a PS initialization script.
+5. Configure ELF download to ps7_cortexa9_0 using this package's
+   mlp2_app.elf (or explicitly identify a separately rebuilt ELF).
+6. Start Run/Debug. If Debug stops at main or another entry breakpoint,
+   resume execution. Programming the FPGA alone does not run the test.
+
+EXPECTED OUTPUT AND LOG RETURN
+The banner should report Bom Rev.2, 5000 labeled binary images,
+base=0x43C00000, and the timer frequency. A complete run prints progress
+at 500, 1000, ..., 5000 images, followed by:
+  COMPLETE accuracy: <correct>/5000 = <percentage>%
+  25 AXI writes: ...
+  Start to observed valid (includes polling): ...
+  Load through result read (excludes UART): ...
+  Start-to-valid min/max ticks: ...
+
+Return the full unedited UART log, board model/revision, Vivado/Vitis
+versions, whether the supplied or rebuilt ELF was used, and any launch
+changes. Screenshots can supplement the raw log.
+
+If FAIL or ABORT appears, preserve the complete output, including image
+index and status. Reset and reinitialize before retrying. Do not interpret
+a partial run as full-dataset accuracy. If the terminal is blank, check
+the UART port, baud rate, whether execution is paused, PS initialization,
+and which ELF was downloaded.
+
+MEASUREMENT NOTES
+All 5000 images are counted. No warm-up is discarded. UART output is
+outside the measured intervals. Convert ticks using the printed timer
+frequency, not the 50 MHz PL clock. Start-to-valid includes software,
+AXI, polling, and timer overhead; it is not pure core cycle latency.
+This application does not compute a CPU-only baseline or speedup.
+Do not substitute the earlier grayscale HLS accuracy for binary accuracy.
+
+HARDWARE NOTES
+Accelerator: mlp2_bom_rev2, AXI base 0x43C00000, PL clock 50 MHz.
+Image words: 25 words at 0x00..0x60, MSB-first.
+Start: 0x64 bit0. Status: 0x68 (busy bit0, valid bit1, idle bit2, ready bit3).
+Result: 0x6C. Pixel 783 is word24 bit16; low 16 padding bits are zero.
+The original board preset DDR negative DQS skew settings were retained.

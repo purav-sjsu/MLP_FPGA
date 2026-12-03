@@ -1,0 +1,6 @@
+/build/
+/xsim.dir/
+/vitis_workspace/
+*.jou
+*.pb
+__pycache__/

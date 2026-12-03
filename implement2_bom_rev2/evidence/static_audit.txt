@@ -1,0 +1,4 @@
+PASS: all packaged file paths exist
+PASS: all 176 core/dependency files byte-identical to HLS export
+PASS: AXI/control prefix identical to Bom Rev.2 except module name
+PASS: independent BD generated-output path; validation required in GUI

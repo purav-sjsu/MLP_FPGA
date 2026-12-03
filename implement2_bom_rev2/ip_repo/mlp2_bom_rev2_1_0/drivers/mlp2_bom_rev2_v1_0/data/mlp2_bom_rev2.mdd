@@ -1,0 +1,10 @@
+
+
+OPTION psf_version = 2.1;
+
+BEGIN DRIVER mlp2_bom_rev2
+	OPTION supported_peripherals = (mlp2_bom_rev2);
+	OPTION copyfiles = all;
+	OPTION VERSION = 1.0;
+	OPTION NAME = mlp2_bom_rev2;
+END DRIVER

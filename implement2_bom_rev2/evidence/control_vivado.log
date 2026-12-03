@@ -1,0 +1,30 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Wed Dec  2 21:54:29 2026
+# Process ID         : 22312
+# Current directory  : C:/Users/User/Documents/ChatGPT/240 final project
+# Command line       : vivado.exe -mode batch -source C:\Users\User\Desktop\lab6\implement2_bom_rev2\verification\run.tcl -log C:\Users\User\Desktop\lab6\implement2_bom_rev2\evidence\control_vivado.log -journal C:\Users\User\Desktop\lab6\implement2_bom_rev2\evidence\control_vivado.jou
+# Log file           : C:/Users/User/Desktop/lab6/implement2_bom_rev2/evidence/control_vivado.log
+# Journal file       : C:\Users\User\Desktop\lab6\implement2_bom_rev2\evidence\control_vivado.jou
+# Running On         : DESKTOP-2KFH1HB
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 19044
+# Processor Detail   : Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz
+# CPU Frequency      : 2208 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 16924 MB
+# Swap memory        : 2550 MB
+# Total Virtual      : 19474 MB
+# Available Virtual  : 7501 MB
+#-----------------------------------------------------------
+ERROR: [Common 17-356] Failed to install all user apps.
+ERROR: [Common 17-39] 'load_features' failed due to earlier errors.
+
+    while executing
+"load_features base core vivado filemgmt board tclstore writecfgmem"
+    (file "C:/Xilinx/2025.1/Vivado/lib/scripts/rdi/products/Vivado.tcl" line 10)
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 21:54:30 2026...
