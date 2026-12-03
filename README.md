@@ -24,6 +24,11 @@ This implements mlp.cpp on the fpga. You can follow it for the other solutions
 - export xsa file with bitstream
 - make a note of the base address usually 0x43C0_0000
 
+Important:
+- Please upload the generated xsa and ip zip file in google drive under build_files
+- This way we can share generated xsa files to run on the fpga
+- First MLP solution is under MLP/ then second is MLP_1/
+
 ### Running it on the fpga
 - In Vitis
 - use the xsa file generated in vivado as a platform
