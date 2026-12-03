@@ -7,7 +7,7 @@ Accelerating an MNIST MLP on the Zynq PL
 This implements mlp.cpp on the fpga. You can follow it for the other solutions
 
 ### Run HLS
-- After running HLS synthesis in Vitis
+- After running HLS synthesis in Vitis using the tcl file (see README.md in mlp/)
 - Grab the .v, .xci and .dat file from outputs -> implementation -> ip directory
 
 ### Vivado
