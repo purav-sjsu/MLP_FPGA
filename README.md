@@ -8,7 +8,7 @@ This implements mlp.cpp on the fpga. You can follow it for the other solutions
 
 ### Run HLS
 - After running HLS synthesis in Vitis using the tcl file (see README.md in mlp/)
-- Grab the .v, .xci and .dat file from outputs -> implementation -> ip directory
+- Save the zip file outputs -> implementation -> ip directory to the gdrive (you'll need the files inside in the vivado step)
 
 ### Vivado
 - In vivido, create IP (follow the lecture video)
