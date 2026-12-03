@@ -1,0 +1,6 @@
+build/
+.Xil/
+*.jou
+*.pb
+xsim.dir/
+*.wdb
