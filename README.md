@@ -1,3 +1,34 @@
 # CMPE 240 - Lab 6
 
 Accelerating an MNIST MLP on the Zynq PL
+
+## Setup for Baseline Implementation
+
+This implements mlp.cpp on the fpga. You can follow it for the other solutions
+
+### Run HLS
+- After running HLS synthesis in Vitis
+- Grab the .v, .xci and .dat file from outputs -> implementation -> ip directory
+
+### Vivado
+- In vivido, create IP (follow the lecture video)
+- Create AXI IP with 25 32bit registers
+- Add the file in axi_interface in the created axi verilog file
+- upload all files from ip/ and verilog/ into sources in vivado
+- run synthesis
+- create block design
+	- add zynq and mlp ip
+- Create hdl wrapper on block design and set as top
+- run implementation
+- generate bitstream
+- export xsa file with bitstream
+- make a note of the base address usually 0x43C0_0000
+
+### Running it on the fpga
+- In Vitis
+- use the xsa file generated in vivado as a platform
+- create empty embedded application using main.c file in vivado/ as a source. 
+- Make sure the dataset.h file in vivado/ is also in the same directory as the main.c file
+- You can generate the dataset.h file from scripts/ if it doesnt exist
+- build
+- connect fpga over jtag and run
