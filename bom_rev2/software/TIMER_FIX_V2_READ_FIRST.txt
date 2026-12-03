@@ -1,0 +1,15 @@
+Timer fix v2: Bom startup fix plus corrected mean-time calculation
+
+Stop the old Vitis debug session, extract this NEW ZIP, and select its
+mlp_app.elf in your launch configuration. Initialize/reset the system,
+download the new ELF, and run/resume. The bitstream is unchanged.
+
+Check for:
+Timer fix v2: Bom startup + corrected time conversion
+Timer check PASS: ... ticks advanced
+
+All 5000 images and labels are embedded. Please return the complete UART
+text log, including final accuracy, tick totals, and all mean times.
+This version fixes the mean conversion; original raw tick totals are valid
+for recalculation. Actual new timings will vary slightly between runs.
+The source compiled/linked locally; v2 physical-board retest is pending.

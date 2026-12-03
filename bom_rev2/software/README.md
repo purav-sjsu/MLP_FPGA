@@ -70,12 +70,22 @@ The root legacy vivado/dataset.h and scripts/dataset.py keep their old format.
 
 ## Verification status: 2026-12-02
 
+Timer fix v2 adopts Bom's board-tested explicit Cortex-A9 global-timer
+enable (control register 0xF8F00208 = 1, zero prescaler) before the self-check.
+It also evaluates COUNTS_PER_SECOND into a local frequency variable before
+division/remainder, because the BSP macro expands to CPU_FREQ/2 without
+outer parentheses. The old mean-time output is incorrect; raw ticks remain
+usable. See BOARD_LOG_REVIEW.md. No bitstream change. The v2 application
+prints its version banner and Timer check PASS; v2 board retest is pending.
+
 Generation and --check PASS: all 3,920,000 binary pixels, 5000 labels, padding.
 The Vitis 2025.1 application compiled/linked with the existing mlp_platform
-BSP at -O0. ELF size: text 556875, data 1784, bss 22956 bytes.
+BSP at -O0. V2 ELF size: text 557035, data 1784, bss 22956 bytes.
 The local active application main/header match these repository sources.
 HLS and completed hardware were not rebuilt.
 
-No board was available. UART operation, real-core predictions, 5000-image
-accuracy and measured board timing are PENDING. Offline packing/compilation
-does not establish accuracy. Previous wrapper simulation used a control stub.
+No board was available locally. A teammate's screenshot shows Bom's timer
+startup fix completing all 5000 images with 4619 correct (92.38%). See
+BOARD_LOG_REVIEW.md for raw ticks and corrected calculations. The new v2
+ELF still needs a teammate retest; its printed timing is not yet board
+validated. Previous wrapper simulation used a control stub.
