@@ -1,0 +1,40 @@
+MLP3 base=0x43C00000; timer=333333343 Hz
+Timer check PASS: 18027 ticks advanced
+Testing 5000 images...
+500/5000 tested, 477 correct
+1000/5000 tested, 942 correct
+1500/5000 tested, 1393 correct
+2000/5000 tested, 1851 correct
+2500/5000 tested, 2308 correct
+3000/5000 tested, 2777 correct
+3500/5000 tested, 3252 correct
+4000/5000 tested, 3706 correct
+4500/5000 tested, 4160 correct
+5000/5000 tested, 4619 correct
+Accuracy: 4619/5000 = 92.38%
+25 AXI writes: 15237823 ticks total; mean 9.142 us
+Start to observed done (includes polling): 28408360 ticks total; mean 17.045 us
+Load through result read (excludes UART): 44238295 ticks total; mean 26.542 us
+Start-to-done min/max ticks: 5681/5708
+
+
+FCLK_CLK0: ctrl=0x00200500, source=0, dividers=5 x 2
+FCLK_CLK0 configured rate: 100 MHz
+MLP3 base=0x43C00000; timer=333333343 Hz
+Timer check PASS: 18045 ticks advanced
+Testing 5000 images...
+500/5000 tested, 477 correct
+1000/5000 tested, 942 correct
+1500/5000 tested, 1393 correct
+2000/5000 tested, 1851 correct
+2500/5000 tested, 2308 correct
+3000/5000 tested, 2777 correct
+3500/5000 tested, 3252 correct
+4000/5000 tested, 3706 correct
+4500/5000 tested, 4160 correct
+5000/5000 tested, 4619 correct
+Accuracy: 4619/5000 = 92.38%
+25 AXI writes: 9915175 ticks total; mean 5.949 us
+Start to observed done (includes polling): 14475604 ticks total; mean 8.685 us
+Load through result read (excludes UART): 24791774 ticks total; mean 14.875 us
+Start-to-done min/max ticks: 2837/2905

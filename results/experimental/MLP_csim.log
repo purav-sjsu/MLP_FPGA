@@ -1,0 +1,9 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../../csim_runner.cpp in debug mode
+   Compiling ../../../../../mlp.cpp in debug mode
+   Generating csim.exe
+Accuracy: 4433/5000 = 88.66%
+Invalid predictions: 0
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

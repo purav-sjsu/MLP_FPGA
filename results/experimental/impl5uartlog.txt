@@ -1,0 +1,15 @@
+Testing 5000 images with pixel-shift compensation...
+First image timer ticks: 276, 2467, 68952
+500/5000 tested, 464 correct
+1000/5000 tested, 908 correct
+1500/5000 tested, 1338 correct
+2000/5000 tested, 1788 correct
+2500/5000 tested, 2224 correct
+3000/5000 tested, 2673 correct
+3500/5000 tested, 3128 correct
+4000/5000 tested, 3557 correct
+4500/5000 tested, 3991 correct
+5000/5000 tested, 4433 correct
+Accuracy: 4433/5000 = 88.66%
+Copy time: max 6920 ns, min 6416 ns, avg 6438 ns
+Compute time: max 199487 ns, min 199262 ns, avg 199357 ns

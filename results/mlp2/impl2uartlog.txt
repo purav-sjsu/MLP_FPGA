@@ -1,0 +1,15 @@
+Testing 5000 images...
+First image timer ticks: 265, 2292, 7547
+500/5000 tested, 477 correct
+1000/5000 tested, 942 correct
+1500/5000 tested, 1393 correct
+2000/5000 tested, 1851 correct
+2500/5000 tested, 2308 correct
+3000/5000 tested, 2777 correct
+3500/5000 tested, 3252 correct
+4000/5000 tested, 3706 correct
+4500/5000 tested, 4160 correct
+5000/5000 tested, 4619 correct
+Accuracy: 4619/5000 = 92.38%
+Copy time: max 6332 ns, min 5924 ns, avg 5962 ns
+Compute time: max 15764 ns, min 15668 ns, avg 15692 ns
