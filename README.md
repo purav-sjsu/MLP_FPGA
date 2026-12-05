@@ -1,5 +1,13 @@
 # CMPE 240 - Lab 6
 
+## Bom Rev.2 review branch
+
+The Bom-derived 784-port wrapper, matching core, PS7 block design, software
+smoke test, reproduction scripts and validation notes are in
+[`bom_rev2/README.md`](bom_rev2/README.md). This is a review snapshot; the root
+ap_memory implementation below is retained for comparison. Their pixel bit
+order and status registers differ. Do not mix the two implementations.
+
 Accelerating an MNIST MLP on the Zynq PL
 
 ## Setup for Baseline Implementation
