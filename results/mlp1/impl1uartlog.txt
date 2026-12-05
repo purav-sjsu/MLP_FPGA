@@ -1,0 +1,32 @@
+Testing 5000 images...
+315, 3408, 136367
+500/5000 tested, 477 correct
+1000/5000 tested, 942 correct
+1500/5000 tested, 1393 correct
+2000/5000 tested, 1851 correct
+2500/5000 tested, 2308 correct
+3000/5000 tested, 2777 correct
+3500/5000 tested, 3252 correct
+4000/5000 tested, 3706 correct
+4500/5000 tested, 4160 correct
+5000/5000 tested, 4619 correct
+Accuracy: 4619/5000 = 92.38%
+Copy time: max 9473 ns, min 9131 ns, avg 9142 ns
+Compute time: max 398876 ns, min 398789 ns, avg 398793 ns
+
+
+Testing 5000 images...
+268, 2292, 68844
+500/5000 tested, 477 correct
+1000/5000 tested, 942 correct
+1500/5000 tested, 1393 correct
+2000/5000 tested, 1851 correct
+2500/5000 tested, 2308 correct
+3000/5000 tested, 2777 correct
+3500/5000 tested, 3252 correct
+4000/5000 tested, 3706 correct
+4500/5000 tested, 4160 correct
+5000/5000 tested, 4619 correct
+Accuracy: 4619/5000 = 92.38%
+Copy time: max 6269 ns, min 5921 ns, avg 5949 ns
+Compute time: max 199691 ns, min 199490 ns, avg 199600 ns

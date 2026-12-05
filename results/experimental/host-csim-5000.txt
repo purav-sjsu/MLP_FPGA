@@ -1,0 +1,5 @@
+Host C++ simulation with the Vitis 2025.1 fixed-point headers.
+Historical run used the former Python host launcher with Vitis 2025.1 headers.
+
+Accuracy: 4433/5000 = 88.66%
+Invalid predictions: 0

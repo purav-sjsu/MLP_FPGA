@@ -1,0 +1,16 @@
+INFO: [SIM 2] *************** CSIM start ***************
+INFO: [SIM 4] CSIM will launch CLANG as the compiler.
+   Compiling ../../../../tb_mlp.cpp in debug mode
+   Compiling ../../../../activation.cpp in debug mode
+   Compiling ../../../../mlp.cpp in debug mode
+   Generating csim.exe
+opening file: input.csv
+opening file: truth.csv
+
+Test Samples: 5000
+Accuracy: 92.8
+Accuracy Threshold: 80
+
+cleaning-up
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

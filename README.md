@@ -1,47 +1,32 @@
 # CMPE 240 - Lab 6
 
-## Bom Rev.2 review branch
+A 784-25-10 MNIST classifier for the Zybo Z7-10 (xc7z010clg400-1).
+The four designs are MLP1, MLP2, MLP3, and the experimental one-bit MLP.
 
-The Bom-derived 784-port wrapper, matching core, PS7 block design, software
-smoke test, reproduction scripts and validation notes are in
-[`bom_rev2/README.md`](bom_rev2/README.md). This is a review snapshot; the root
-ap_memory implementation below is retained for comparison. Their pixel bit
-order and status registers differ. Do not mix the two implementations.
+## Project files
 
-Accelerating an MNIST MLP on the Zynq PL
+| Design | HLS source | ARM application | Platform XSA | Board output |
+| --- | --- | --- | --- | --- |
+| MLP1 | [mlp/mlp.cpp](mlp/mlp.cpp) | [vitis/mlp1/main.c](vitis/mlp1/main.c) | [artifacts/mlp1/design_1_wrapper.xsa](artifacts/mlp1/design_1_wrapper.xsa) | [results/mlp1/impl1uartlog.txt](results/mlp1/impl1uartlog.txt) |
+| MLP2 | [mlp/mlp2.cpp](mlp/mlp2.cpp) | [vitis/mlp2_app/main.c](vitis/mlp2_app/main.c) | [artifacts/mlp2/design_1_wrapper.xsa](artifacts/mlp2/design_1_wrapper.xsa) | [results/mlp2/impl2uartlog.txt](results/mlp2/impl2uartlog.txt) |
+| MLP3 | [mlp/mlp3.cpp](mlp/mlp3.cpp) | [vitis/mlp3_test/main.c](vitis/mlp3_test/main.c) | [artifacts/mlp3/mlp3_project7.xsa](artifacts/mlp3/mlp3_project7.xsa) | [results/mlp3/impl3uartlog.txt](results/mlp3/impl3uartlog.txt) |
+| Experimental | [mlp/experimental/mlp.cpp](mlp/experimental/mlp.cpp) | [vitis/mlp_experimental_app/main.c](vitis/mlp_experimental_app/main.c) | [artifacts/experimental/design_1.xsa](artifacts/experimental/design_1.xsa) | [results/experimental/impl5uartlog.txt](results/experimental/impl5uartlog.txt) |
 
-## Setup for Baseline Implementation
+- [vitis/dataset.h](vitis/dataset.h) contains the shared 5,000-image board dataset.
+  Add it to the selected application's include path. Use Vitis's generated linker script.
+- `results/` contains UART captures and available C-simulation, utilization, and
+  timing reports. Some logs contain multiple runs, including earlier 50 MHz runs.
+- [mlp/README.md](mlp/README.md) gives the HLS and host simulation commands.
+- `notebook/MLP_notebook.ipynb` contains training and weight/data export.
+- `axi_interface/` contains the AXI wrappers. The separate
+  [Bom Rev.2 snapshot](bom_rev2/README.md) uses its own software and pixel packing.
 
-This implements mlp.cpp on the fpga. You can follow it for the other solutions
+## Experimental implementation
 
-### Run HLS
-- After running HLS synthesis in Vitis using the tcl file (see README.md in mlp/)
-- Save the zip file outputs -> implementation -> ip directory to the gdrive (you'll need the files inside in the vivado step)
+The current experimental XSA (MLP4 in the report) requires the pixel-shift compensation in its matching
+ARM application. It shifts the packed image left by one bit with carry between
+words and waits for STATUS bit 2 to clear and return after START.
+The corrected maximum initializer is `"0b10000.00000"`.
+The matching core RTL and ROM files are in `mlp/experimental/rtl/`.
 
-### Vivado
-- In vivido, create IP (follow the lecture video)
-- Create AXI IP with 25 32bit registers
-- Add the file in axi_interface in the created axi verilog file
-- upload all files from ip/ and verilog/ into sources in vivado
-- run synthesis
-- create block design
-	- add zynq and mlp ip
-- Create hdl wrapper on block design and set as top
-- run implementation
-- generate bitstream
-- export xsa file with bitstream
-- make a note of the base address usually 0x43C0_0000
 
-Important:
-- Please upload the generated xsa and ip zip file in google drive under build_files
-- This way we can share generated xsa files to run on the fpga
-- First MLP solution is under MLP/ then second is MLP_1/
-
-### Running it on the fpga
-- In Vitis
-- use the xsa file generated in vivado as a platform
-- create empty embedded application using main.c file in vivado/ as a source. 
-- Make sure the dataset.h file in vivado/ is also in the same directory as the main.c file
-- You can generate the dataset.h file from scripts/ if it doesnt exist
-- build
-- connect fpga over jtag and run
